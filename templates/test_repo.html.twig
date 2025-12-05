@@ -1,0 +1,30 @@
+
+    <h1>Démonstration des méthodes du Repository</h1>
+
+    <h3>Méthode findAll()</h3>
+    <p>Nombre d'annonces trouvées : {{ listeComplete|length }}</p>
+    <ul>
+        {% for annonce in listeComplete %}
+            <li>{{ annonce.titre }} (par {{ annonce.auteur }})</li>
+        {% endfor %}
+    </ul>
+
+
+    <h3>Méthode find(1)</h3>
+    {% if annonce1 %}
+        <p>Annonce trouvée : {{ annonce1.titre }}</p>
+    {% endif %}
+
+
+    <h3>Méthode findBy(['auteur' => 'Moi'])</h3>
+    <ul>
+        {% for annonce in annoncesAuteur %}
+            <li>{{ annonce.titre }}</li>
+        {% endfor %}
+    </ul>
+
+
+    <h3>4. Méthode findOneBy(['titre' => '...'])</h3>
+    {% if annonceTitre %}
+        <p>ID de l'annonce trouvée : {{ annonceTitre.id }}</p>
+    {% endif %}

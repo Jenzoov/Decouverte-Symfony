@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+{# Styles CSS (Tu peux aussi les mettre dans ton fichier CSS global) #}
+<style>
+    .annonce-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        max-width: 800px; /* Un peu plus large pour le tableau */
+        margin: 40px auto;
+        font-family: sans-serif;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    .annonce-header {
+        background-color: #4a90e2;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .annonce-header h1 { margin: 0; font-size: 1.2rem; }
+    .annonce-body { padding: 20px; }
+    
+    /* Style spécifique pour le tableau des stats */
+    .table-stats { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    .table-stats th, .table-stats td { border-bottom: 1px solid #eee; padding: 10px; text-align: left; }
+    .table-stats th { color: #4a90e2; }
+    .total-badge { 
+        background-color: #f0ad4e; 
+        color: white; 
+        padding: 5px 10px; 
+        border-radius: 15px; 
+        font-weight: bold; 
+    }
+</style>
+
+<div class="annonce-card">
+    <div class="annonce-header">
+        <h1>Statistiques</h1>
+    </div>
+    
+    <div class="annonce-body">
+        <h2 style="color: #333; margin-top: 0;">Vue d'ensemble</h2>
+        
+        <p style="font-size: 1.1rem;">
+            Nombre total d'annonces en ligne : 
+            <span class="total-badge">{{ totalAnnonces }}</span>
+        </p>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+        <h3>Détail par catégorie</h3>
+        <table class="table-stats">
+            <thead>
+                <tr>
+                    <th>Catégorie</th>
+                    <th>Nombre d'annonces</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in statsParCategorie %}
+                    <tr>
+                        <td>{{ stat.nom }}</td>
+                        <td><strong>{{ stat.total }}</strong></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="2">Aucune catégorie trouvée.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

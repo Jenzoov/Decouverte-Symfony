@@ -1,0 +1,52 @@
+{# <h1>Liste des Annonces</h1>
+
+<ul>
+    {% for uneAnnonce in listeannonces %}
+        <li>
+            <a href="{{ path('detailAnnonce', {'id': uneAnnonce.id}) }}">{{ uneAnnonce.titre }} - {{ uneAnnonce.auteur }}</a>
+        </li>
+    {% endfor %}
+</ul>
+<button onclick="location.href='{{ path('annonce') }}'" type="button" class="ajout">Ajouter une annonce</button> #}
+
+{% block body %}
+
+{# 1. Petit style simple pour que ce soit propre #}
+<style>
+    .conteneur { font-family: sans-serif; max-width: 800px; margin: 20px auto; }
+    .entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .bouton-ajout { background-color: #007bff; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; }
+    .liste { list-style: none; padding: 0; }
+    .element { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 5px; background: #f9f9f9; }
+    .element a { font-weight: bold; text-decoration: none; color: #333; font-size: 1.1em; }
+    .element a:hover { color: #007bff; }
+</style>
+
+<div class="conteneur">
+    
+    {# 2. Titre et bouton Ajouter sur la même ligne #}
+    <div class="entete">
+        <h1>Liste des annonces</h1>
+        <a href="{{ path('annonce') }}" class="bouton-ajout">+ Ajouter</a>
+    </div>
+
+    {# 3. La liste des annonces #}
+    <ul class="liste">
+        {% for uneAnnonce in listeannonces %}
+            <li class="element">
+                {# Le lien vers le détail #}
+                <a href="{{ path('detailAnnonce', {'id': uneAnnonce.id}) }}">
+                    {{ uneAnnonce.titre }}
+                </a>
+                <br>
+                Par : {{ uneAnnonce.auteur }}
+            </li>
+        {% else %}
+            <p>Aucune annonce pour le moment.</p>
+        {% endfor %}
+    </ul>
+    <p><a href="{{ path('detailTome100') }}"> Accès au détail de l'annonce dont le titre est "Tome 100"</a></p>
+    <p><a href="{{ path('annonceMot') }}"> Accès a la liste des annonces contenant le mot "vend" et trié par ordre alphabétique du titre</a></p>
+</div>
+
+{% endblock %}

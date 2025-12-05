@@ -1,0 +1,85 @@
+{# <h1>Détail de l'annonce {{ annonce.id }}</h1>
+<p>Titre : {{ annonce.titre }}</p>
+<p>Auteur : {{ annonce.auteur }}</p>
+<p>Contenu : {{ annonce.contenu }}</p>
+<button onclick="location.href='{{ path('modifAnnonce', {'id': annonce.id}) }}'">Modifier</button> 
+<button onclick="location.href='{{ path('suppAnnonce', {'id': annonce.id}) }}'">Supprimer</button>  #}
+
+{% block body %}
+
+{# Styles CSS spécifiques à cette page #}
+<style>
+    .annonce-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        max-width: 600px;
+        margin: 40px auto;
+        font-family: sans-serif;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    .annonce-header {
+        background-color: #4a90e2;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .annonce-header h1 { margin: 0; font-size: 1.2rem; }
+    .annonce-body { padding: 20px; }
+    .annonce-title { color: #333; font-size: 1.5rem; margin-top: 0; }
+    .annonce-author { color: #777; font-style: italic; margin-bottom: 20px; }
+    .annonce-content { line-height: 1.6; color: #444; }
+    .annonce-actions {
+        padding: 15px 20px;
+        background-color: #f9f9f9;
+        text-align: right;
+        border-top: 1px solid #eee;
+    }
+    /* Style des boutons */
+    .btn {
+        text-decoration: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        font-weight: bold;
+        margin-left: 10px;
+        display: inline-block;
+    }
+    .btn-edit { background-color: #f0ad4e; color: white; }
+    .btn-delete { background-color: #d9534f; color: white; }
+    .btn:hover { opacity: 0.9; }
+</style>
+
+<div class="annonce-card">
+    <div class="annonce-header">
+        <h1>Détail Annonce</h1>
+        <span>ID #{{ annonce.id }}</span>
+    </div>
+    
+    <div class="annonce-body">
+        <h2 class="annonce-title">{{ annonce.titre }}</h2>
+        <p class="annonce-author">Auteur : {{ annonce.auteur }}</p>
+        <p class="annonce-content">Categorie : {{ categorie.libelle }}</p>
+        <p class="annonce-content">Modes de livraison : 
+                {% for mode in livraison %}
+                    <p>-{{ mode.modeLivraison }}</p>
+                {% else %}
+                    Aucun
+                {% endfor %}</p>
+        <hr style="border: 0; border-top: 1px solid #eee;">
+        <p class="annonce-content">{{ annonce.contenu }}</p>
+        {% if annonce.monImage %}
+            <img src="/{{ annonce.monImage.nom }}" />
+        {% else %}
+            <p><em>Aucune image associée à cette annonce.</em></p>
+        {% endif %}
+    </div>
+
+    <div class="annonce-actions">
+        <a href="{{ path('modifAnnonce', {'id': annonce.id}) }}" class="btn btn-edit">Modifier</a>
+        <a href="{{ path('suppAnnonce', {'id': annonce.id}) }}" class="btn btn-delete">Supprimer</a>
+    </div>
+</div>
+
+{% endblock %}

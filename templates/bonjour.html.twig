@@ -1,0 +1,15 @@
+{# Affichage d'une variable qui correspond à un titre #}
+{# Variable qui sera définie dans le contrôleur : BonjourController #}
+{# Ce titre sera affiché en majuscule #}
+<h1>Bonjour {{ parametre }}</h1>
+<div>{{ titreDeLaPage | upper }}</div>
+
+{# Ajout d'une itération POUR  = répétition #}
+{# Demande de répéter sur la variable tabUtilisateur (tableau), qui contiendra donc plusieurs éléments (unUtilisateur) #}
+{# La variable array sera définie puis transmise par le controleur : BonjourController #}
+{# Chaque élément du tableau sera donc affiché entre 2 balises LI #}
+<ul>
+    {% for unUtilisateur in tabUtilisateur %}
+        <li>{{ unUtilisateur }}</li>
+    {% endfor %}
+</ul>

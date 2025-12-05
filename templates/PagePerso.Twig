@@ -1,0 +1,12 @@
+{# Template de la PagePerso #}
+
+<p>Bonjour, {{ nom }} !</p>
+
+{% if age >= 18 %}
+    <p>Vous êtes majeur.</p>
+{% else %}
+    <p>Vous êtes mineur.</p>
+{% endif %}
+
+
+{{ "enzo"|upper }}  {# Affiche ENZO #}
